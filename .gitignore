@@ -8,9 +8,10 @@
 # Keep the safe environment template
 !.env.example
 
-# Python cache
+# Python cache & packaging
 __pycache__/
 *.pyc
+*.egg-info/
 .pytest_cache/
 
 # Jupyter temporary files
@@ -19,6 +20,13 @@ __pycache__/
 # Local persistent vector database
 storage/chroma_db/
 chroma_db/
+
+# Local runtime SQLite state & checkpoints
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+data/checkpoints/
+data/claims/
 
 # Operating system files
 .DS_Store

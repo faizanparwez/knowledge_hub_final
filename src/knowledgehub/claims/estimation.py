@@ -74,12 +74,29 @@ def calculate_repair_estimate(
             )
         )
 
+    if request.damage_type == "theft":
+        estimate_basis = "total_loss_valuation_required"
+        basis_note = (
+            "Standard repair rate card does not apply to vehicle theft; "
+            "total-loss / IDV valuation and investigation review are required."
+        )
+    elif request.damage_type == "fire_damage":
+        estimate_basis = "inspection_allowance_only"
+        basis_note = (
+            "Amount covers initial inspection allowance only, "
+            "not full fire repair or total-loss valuation."
+        )
+    else:
+        estimate_basis = "rate_card_repair_estimate"
+        basis_note = "Severity multiplier applies to parts and labour."
+
     return {
         "ok": True,
         "damage_type": request.damage_type,
         "vehicle_type": request.vehicle_type,
         "severity": request.severity,
         "currency": rate_card["currency"],
+        "estimate_basis": estimate_basis,
         "line_items": line_items,
         "parts_total": round_money(parts_total),
         "labour_hours": float(labour_hours),
@@ -93,7 +110,7 @@ def calculate_repair_estimate(
         "assumptions": [
             rate_card["calculation_note"],
             "Estimate calculated using the synthetic rate card.",
-            "Severity multiplier applies to parts and labour.",
+            basis_note,
         ],
         "assessment": "indicative",
     }

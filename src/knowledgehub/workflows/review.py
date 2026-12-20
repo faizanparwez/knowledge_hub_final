@@ -12,7 +12,10 @@ from langgraph.graph import StateGraph, START, END
 from langgraph.types import interrupt, Command
 from langgraph.checkpoint.sqlite import SqliteSaver
 from pydantic import BaseModel, Field, model_validator
-from knowledgehub.workflows.claim_assessment import run_assessment
+from knowledgehub.workflows.claim_assessment import (
+    get_cached_assessment,
+    run_assessment,
+)
 
 LOCK = RLock()
 ROOT = Path(__file__).resolve().parents[3]
@@ -54,10 +57,18 @@ class Decision(BaseModel):
 
     @model_validator(mode='after')
     def validate_decision(self):
-        if self.decision == 'override' and (not self.reason or not self.reason.strip() or not self.new_recommendation):
-            raise ValueError('Override requires reason and new_recommendation')
-        if self.decision == 'request_more_information' and not self.missing_items:
-            raise ValueError('Missing items required for request_more_information')
+        if self.decision == 'override':
+            if not self.reason or not self.reason.strip():
+                raise ValueError('Override requires reason and new_recommendation')
+            if not self.new_recommendation or not self.new_recommendation.strip():
+                raise ValueError('Override requires reason and new_recommendation')
+            self.reason = self.reason.strip()
+            self.new_recommendation = self.new_recommendation.strip()
+        if self.decision == 'request_more_information':
+            cleaned = [item.strip() for item in self.missing_items if isinstance(item, str) and item.strip()]
+            if not cleaned:
+                raise ValueError('Missing items required for request_more_information')
+            self.missing_items = cleaned
         return self
 
 
@@ -91,39 +102,64 @@ def _audit(review_id, claim_id, actor, old, new, decision, reason):
                  (review_id, claim_id, actor, old, new, decision, reason, now()))
 
 
-def submit_for_review(claim_id: str, officer_id: str) -> dict:
-# Insert these lines at the START of submit_for_review in workflows/review.py,
-# BEFORE the run_assessment(...) call. Keep the rest of the function unchanged.
-# NOTE: Blocks both pending reviews and cases awaiting information until a
-# future explicit evidence-received/reopen transition is implemented.
+def submit_for_review(
+    claim_id: str,
+    officer_id: str,
+    *,
+    execution_id: str | None = None,
+) -> dict:
+    # NOTE: Blocks both pending reviews and cases awaiting information until a
+    # future explicit evidence-received/reopen transition is implemented.
     with LOCK:
         existing = CONN.execute(
-        "SELECT review_id,status FROM reviews WHERE claim_id=? AND status IN ('pending_review','open_awaiting_information') LIMIT 1",
-        (claim_id,),
+            "SELECT review_id,status FROM reviews WHERE claim_id=? AND status IN ('pending_review','open_awaiting_information') LIMIT 1",
+            (claim_id,),
         ).fetchone()
         if existing:
             raise ValueError(f"Active review {existing['review_id']} already exists ({existing['status']})")
 
-    report = run_assessment(claim_id, user_id=officer_id, role='claims_officer')
+    # Reuse the officer's just-completed server-side assessment when available
+    # so we don't pay double LLM latency or risk diverging recommendations.
+    report = (
+        get_cached_assessment(
+            user_id=officer_id,
+            claim_id=claim_id,
+            execution_id=execution_id,
+        )
+        if execution_id
+        else None
+    )
+    if report is None:
+        report = run_assessment(claim_id, user_id=officer_id, role='claims_officer')
     if report.get('status') == 'error':
         raise ValueError(f"Assessment failed: {report.get('errors')}")
     review_id, thread_id = str(uuid4()), str(uuid4())
     recommendation = report.get('status', 'needs_review')
     evidence = (
-    report.get("retrieved_evidence")
-    or report.get("evidence_references")
-    or report.get("citations")
-    or []
-)
+        report.get("retrieved_evidence")
+        or report.get("evidence_references")
+        or report.get("citations")
+        or []
+    )
     rationale = json.dumps(report, default=str)
     with LOCK:
         with CONN:
-            CONN.execute('INSERT INTO reviews (review_id,claim_id,officer_id,thread_id,original_recommendation,rationale,evidence_json,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?)',
-                         (review_id, claim_id, officer_id, thread_id, recommendation, rationale, json.dumps(evidence), 'pending_review', now(), now()))
+            CONN.execute(
+                'INSERT INTO reviews (review_id,claim_id,officer_id,thread_id,original_recommendation,rationale,evidence_json,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?)',
+                (review_id, claim_id, officer_id, thread_id, recommendation, rationale, json.dumps(evidence), 'pending_review', now(), now()),
+            )
             _audit(review_id, claim_id, officer_id, None, 'pending_review', 'submit', None)
-        GRAPH.invoke({'review_id': review_id, 'claim_id': claim_id, 'original_recommendation': recommendation, 'evidence': evidence},
-                     config={'configurable': {'thread_id': thread_id}})
-    return {'review_id': review_id, 'claim_id': claim_id, 'status': 'pending_review', 'original_recommendation': recommendation, 'report': report}
+        GRAPH.invoke(
+            {'review_id': review_id, 'claim_id': claim_id, 'original_recommendation': recommendation, 'evidence': evidence},
+            config={'configurable': {'thread_id': thread_id}},
+        )
+    return {
+        'review_id': review_id,
+        'claim_id': claim_id,
+        'status': 'pending_review',
+        'original_recommendation': recommendation,
+        'report': report,
+    }
 
 
 def decide(review_id: str, reviewer_id: str, decision: Decision) -> dict:
@@ -150,6 +186,54 @@ def decide(review_id: str, reviewer_id: str, decision: Decision) -> dict:
         return {'review_id': review_id, 'claim_id': row['claim_id'], 'status': new_status,
                 'original_recommendation': row['original_recommendation'], 'final_recommendation': final,
                 'decision': decision.decision, 'missing_items': decision.missing_items}
+
+
+def list_reviews(status: str | None = 'pending_review', limit: int = 100) -> list[dict]:
+    query = (
+        'SELECT review_id,claim_id,officer_id,original_recommendation,rationale,'
+        'evidence_json,status,human_decision,final_recommendation,reviewer_id,'
+        'reason,missing_json,created_at,updated_at FROM reviews'
+    )
+    params: tuple = ()
+    if status and status != 'all':
+        query += ' WHERE status=?'
+        params = (status, limit)
+    else:
+        params = (limit,)
+    query += ' ORDER BY created_at DESC LIMIT ?'
+    with LOCK:
+        rows = CONN.execute(query, params).fetchall()
+    items = []
+    for row in rows:
+        try:
+            preliminary_report = json.loads(row['rationale']) if row['rationale'] else None
+        except (TypeError, ValueError):
+            preliminary_report = None
+        try:
+            evidence = json.loads(row['evidence_json']) if row['evidence_json'] else []
+        except (TypeError, ValueError):
+            evidence = []
+        try:
+            missing_items = json.loads(row['missing_json']) if row['missing_json'] else []
+        except (TypeError, ValueError):
+            missing_items = []
+        items.append({
+            'review_id': row['review_id'],
+            'claim_id': row['claim_id'],
+            'officer_id': row['officer_id'],
+            'original_recommendation': row['original_recommendation'],
+            'status': row['status'],
+            'human_decision': row['human_decision'],
+            'final_recommendation': row['final_recommendation'],
+            'reviewer_id': row['reviewer_id'],
+            'reason': row['reason'],
+            'missing_items': missing_items,
+            'created_at': row['created_at'],
+            'updated_at': row['updated_at'],
+            'evidence': evidence,
+            'preliminary_report': preliminary_report,
+        })
+    return items
 
 
 def case_audit(claim_id: str) -> list[dict]:

@@ -5,15 +5,6 @@ from knowledgehub.claims.repository import (
     get_coverage_rules,
 )
 from knowledgehub.claims.schemas import PolicyCoverageRequest
-ACCIDENTAL_BODY_DAMAGE = {
-    "front_bumper",
-    "rear_bumper",
-    "windscreen",
-    "rear_door",
-    "side_mirror",
-    "front_fender",
-}
-
 
 BODY_DAMAGE = {
     "front_bumper",
@@ -60,8 +51,6 @@ def lookup_policy_coverage(
 
     incident = request.incident_date
 
-    from datetime import date
-
     effective = date.fromisoformat(policy["effective_date"])
     expiry = date.fromisoformat(policy["expiry_date"])
 
@@ -75,6 +64,16 @@ def lookup_policy_coverage(
     within_period = effective <= incident <= expiry
 
     policy_active = within_period and not cancelled
+
+    policy_context = {
+        "policy_type": policy.get("policy_type"),
+        "policy_record_status": policy.get("status"),
+        "effective_date": policy.get("effective_date"),
+        "expiry_date": policy.get("expiry_date"),
+        "cancelled_effective_date": cancellation,
+        "insured_declared_value": policy.get("insured_declared_value"),
+        "deductible_inr": policy.get("deductible_inr"),
+    }
 
     def result(coverage, rule_id, exclusions_checked):
         rule = rules[rule_id]
@@ -91,6 +90,7 @@ def lookup_policy_coverage(
             "rule_ids": [rule_id],
             "explanation": rule["reason"],
             "assessment": "preliminary",
+            **policy_context,
         }
 
     if not within_period:
@@ -147,6 +147,8 @@ def lookup_policy_coverage(
     return {
         "ok": True,
         "policy_number": request.policy_number,
+        "incident_date": incident.isoformat(),
+        "damage_type": request.damage_type,
         "policy_active_on_date": policy_active,
         "coverage_result": "needs_review",
         "applicable_clause_ids": [],
@@ -154,4 +156,5 @@ def lookup_policy_coverage(
         "rule_ids": [],
         "explanation": "No matching deterministic coverage rule.",
         "assessment": "preliminary",
+        **policy_context,
     }

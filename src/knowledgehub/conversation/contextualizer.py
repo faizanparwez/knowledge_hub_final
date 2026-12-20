@@ -2,6 +2,8 @@ from langchain_core.prompts import ChatPromptTemplate
 
 
 from knowledgehub.generation.model import llm
+from knowledgehub.reliability import retry_transient, TIMEOUT_SECONDS
+
 CONTEXTUALIZE_PROMPT = ChatPromptTemplate.from_messages([
     (
         "system",
@@ -66,7 +68,12 @@ def contextualize_query(
         "question": question,
     })
 
-    response = llm().invoke(prompt)
+    try:
+        response = retry_transient(
+            lambda: llm().invoke(prompt, timeout=TIMEOUT_SECONDS)
+        )
+    except Exception:
+        return question
 
     if isinstance(response.content, str):
         rewritten = response.content.strip()

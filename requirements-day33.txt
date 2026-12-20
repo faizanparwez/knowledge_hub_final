@@ -1,6 +1,0 @@
-rank-bm25
-sentence-transformers
-fastapi
-uvicorn
-pytest
-# Day 32 requirements must remain installed: langchain-chroma, langchain-google-genai, langchain-core, chromadb, etc.

@@ -113,21 +113,137 @@ def route_assessment(state: AssessmentState) -> dict:
     return {'status': status, 'missing_information': missing}
 
 
+SYSTEM_GAP_TOKENS = {
+    'authoritative_policy_evidence',
+    'authoritative_sop_evidence',
+    'verified_policy_coverage',
+    'repair_estimate',
+}
+
+
+def _build_estimate_comparison(claim: dict, policy: dict, estimate: dict) -> dict:
+    claimed_amount = claim.get('estimated_damage_amount')
+    rate_card_total = estimate.get('total') if estimate.get('ok') else None
+    estimate_basis = estimate.get('estimate_basis') if estimate.get('ok') else None
+    deductible = policy.get('deductible_inr')
+    idv = policy.get('insured_declared_value')
+
+    difference = None
+    difference_pct = None
+    variance_flag = None
+    if (
+        isinstance(claimed_amount, (int, float))
+        and isinstance(rate_card_total, (int, float))
+        and estimate_basis == 'rate_card_repair_estimate'
+    ):
+        difference = round(float(claimed_amount) - float(rate_card_total), 2)
+        if rate_card_total > 0:
+            difference_pct = round((difference / float(rate_card_total)) * 100, 1)
+            if abs(difference_pct) >= 25:
+                variance_flag = 'high_variance_review_sop_004'
+
+    exceeds_idv = (
+        isinstance(claimed_amount, (int, float))
+        and isinstance(idv, (int, float))
+        and idv > 0
+        and float(claimed_amount) > float(idv)
+    )
+    return {
+        'claimed_amount': claimed_amount,
+        'rate_card_estimate': rate_card_total,
+        'estimate_basis': estimate_basis,
+        'difference_inr': difference,
+        'difference_pct': difference_pct,
+        'variance_flag': variance_flag,
+        'deductible_inr': deductible,
+        'insured_declared_value': idv,
+        'exceeds_idv': exceeds_idv,
+    }
+
+
+def _recommendation_label(status: str, coverage: dict) -> str:
+    coverage_result = coverage.get('coverage_result')
+    if coverage.get('policy_active_on_date') is False:
+        return 'Policy inactive on incident date — review required'
+    if coverage_result == 'not_covered':
+        return 'Likely not covered — human review required'
+    if status == 'needs_information':
+        return 'Additional information required'
+    if status == 'needs_review':
+        return 'Manual escalation review required'
+    return 'Ready for human review'
+
+
 def prepare_assessment(state: AssessmentState) -> dict:
+    claim = state.get('claim') or {}
     policy = state.get('policy_result', {})
     evidence = state.get('retrieved_evidence', [])
+    estimate = state.get('estimate', {})
+    specialists = state.get('specialist_findings', {}) or {}
+    all_missing = list(state.get('missing_information', []))
+    system_gaps = [item for item in all_missing if item in SYSTEM_GAP_TOKENS]
+    missing_documents = [item for item in all_missing if item not in SYSTEM_GAP_TOKENS]
+
+    policy_spec = specialists.get('policy') if isinstance(specialists, dict) else {}
+    evidence_spec = specialists.get('evidence') if isinstance(specialists, dict) else {}
+    specialist_modes = {
+        'policy': {
+            'mode': policy_spec.get('mode', 'fallback') if isinstance(policy_spec, dict) else 'fallback',
+            'fallback_reason': policy_spec.get('fallback_reason') if isinstance(policy_spec, dict) else None,
+        },
+        'evidence': {
+            'mode': evidence_spec.get('mode', 'fallback') if isinstance(evidence_spec, dict) else 'fallback',
+            'fallback_reason': evidence_spec.get('fallback_reason') if isinstance(evidence_spec, dict) else None,
+        },
+    }
+
+    safe_claim = {
+        k: claim.get(k)
+        for k in (
+            'claim_id', 'policy_number', 'incident_date', 'claim_status',
+            'vehicle_type', 'damage_type', 'severity', 'reported_description',
+            'estimated_damage_amount', 'assigned_team',
+            'evidence_present', 'evidence_missing',
+        )
+        if k in claim
+    }
+
+    status = state['status']
+    coverage_explanation = policy.get('explanation') or ''
+    summary = (
+        f"{_recommendation_label(status, policy)}. {coverage_explanation}".strip()
+        if coverage_explanation
+        else f"{_recommendation_label(status, policy)}. Preliminary assessment only; human review is mandatory."
+    )
+
     report = {
         'claim_id': state['claim_id'],
-        'summary': 'Preliminary assessment only; human review is mandatory.',
+        'claim_summary': safe_claim,
+        'summary': summary,
         'policy_status': policy.get('policy_active_on_date'),
         'coverage_result': policy.get('coverage_result', 'unknown'),
+        'policy_result': policy,
         'citations': [e['chunk_id'] for e in evidence],
-        'missing_information': state.get('missing_information', []),
-        'estimate': state.get('estimate', {}),
-        'specialist_findings': state.get('specialist_findings', {}),
+        'evidence_excerpts': [
+            {
+                'chunk_id': e['chunk_id'],
+                'document_id': e.get('document_id'),
+                'source_type': e.get('source_type'),
+                'text': str(e.get('text', ''))[:700],
+            }
+            for e in evidence
+        ],
+        'missing_information': all_missing,
+        'missing_documents': missing_documents,
+        'system_gaps': system_gaps,
+        'estimate': estimate,
+        'estimate_comparison': _build_estimate_comparison(claim, policy, estimate),
+        'specialist_findings': specialists,
+        'specialist_modes': specialist_modes,
         'uncertainty': 'Retrieved evidence and indicative estimates do not constitute approval or settlement.',
-        'recommendation': state['status'],
-        'status': state['status'],
+        'recommendation': status,
+        'recommendation_label': _recommendation_label(status, policy),
+        'status': status,
     }
     return {'preliminary_report': report}
 
@@ -172,6 +288,17 @@ def build_graph(checkpointer):
 _LOCK = RLock()
 _CONN = None
 _GRAPH = None
+_RECENT_ASSESSMENTS: dict[tuple[str, str], dict] = {}
+_MAX_RECENT_ASSESSMENTS = 50
+
+
+def get_cached_assessment(*, user_id: str, claim_id: str, execution_id: str) -> dict | None:
+    """Return a recent server-generated assessment belonging to this officer and claim."""
+    with _LOCK:
+        entry = _RECENT_ASSESSMENTS.get((user_id, execution_id))
+        if entry and entry.get('claim_id') == claim_id:
+            return entry
+    return None
 
 
 def get_graph():
@@ -181,11 +308,11 @@ def get_graph():
             project_root = Path(__file__).resolve().parents[3]
 
             db = Path(
-    os.getenv(
-        "KNOWLEDGEHUB_CHECKPOINT_DB",
-        str(project_root / "data" / "checkpoints" / "day36.sqlite")
-    )
-).resolve()
+                os.getenv(
+                    "KNOWLEDGEHUB_CHECKPOINT_DB",
+                    str(project_root / "data" / "checkpoints" / "day36.sqlite"),
+                )
+            ).resolve()
             db.parent.mkdir(parents=True, exist_ok=True)
             _CONN = sqlite3.connect(str(db), check_same_thread=False)
             _GRAPH = build_graph(SqliteSaver(_CONN))
@@ -202,4 +329,10 @@ def run_assessment(claim_id: str, *, user_id: str, role: str, thread_id: str | N
         result = get_graph().invoke(state, config={'configurable': {'thread_id': f'{user_id}:{execution_id}'}, 'recursion_limit': 12})
     if result.get('status') == 'error':
         return {'claim_id': claim_id, 'status': 'error', 'errors': result.get('errors', []), 'trace': result.get('trace', []), 'execution_id': execution_id}
-    return {**result['preliminary_report'], 'trace': result.get('trace', []), 'execution_id': execution_id}
+    output = {**result['preliminary_report'], 'trace': result.get('trace', []), 'execution_id': execution_id}
+    with _LOCK:
+        if len(_RECENT_ASSESSMENTS) >= _MAX_RECENT_ASSESSMENTS:
+            oldest_key = next(iter(_RECENT_ASSESSMENTS))
+            _RECENT_ASSESSMENTS.pop(oldest_key, None)
+        _RECENT_ASSESSMENTS[(user_id, execution_id)] = output
+    return output

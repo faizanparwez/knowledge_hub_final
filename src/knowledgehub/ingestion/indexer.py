@@ -9,14 +9,41 @@ from collections import defaultdict
 from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv()
 EMBEDDING_MODEL = "models/gemini-embedding-001"
 COLLECTION_NAME = "knowledgehub_claims"
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
+load_dotenv(PROJECT_ROOT / ".env")
+
 PERSIST_DIRECTORY = str(
     PROJECT_ROOT / "storage" / "chroma_db"
 )
+
+
+def get_collection_status() -> dict:
+    """Inspect local Chroma persistence directory without generating embeddings."""
+    persist_path = Path(PERSIST_DIRECTORY)
+    exists = persist_path.is_dir() and any(persist_path.iterdir())
+    status = {
+        "persist_directory": PERSIST_DIRECTORY,
+        "collection": COLLECTION_NAME,
+        "exists": exists,
+        "chunks_indexed": None,
+        "status": "ready" if exists else "not_indexed",
+    }
+    if not exists:
+        return status
+    try:
+        import chromadb
+        client = chromadb.PersistentClient(path=PERSIST_DIRECTORY)
+        collection = client.get_collection(COLLECTION_NAME)
+        count = collection.count()
+        status["chunks_indexed"] = count
+        status["status"] = "ready" if count > 0 else "empty"
+    except Exception as exc:
+        status["status"] = "unavailable"
+        status["error"] = type(exc).__name__
+    return status
 
 
 def get_vector_store() -> Chroma:
