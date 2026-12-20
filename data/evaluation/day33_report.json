@@ -1,0 +1,995 @@
+{
+  "dense": {
+    "metrics": {
+      "recall_at_5": 0.9722222222222222,
+      "mrr": 0.8657407407407408,
+      "citation_validity": 1.0,
+      "abstention_correct": 0.9,
+      "faithfulness": 0.8421052631578947
+    },
+    "questions": [
+      {
+        "id": "Q01",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-001-chunk-0",
+          "SOP-002-chunk-0",
+          "POL-001-chunk-3",
+          "SOP-002-chunk-1",
+          "POL-004-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents, the required information for registering a new motor claim includes:\n\n* Claim notification, policy number, incident date and approximate time, vehicle registration, claimant contact details, incident location, damage description, and available photographs [SOP-001-chunk-0].\n* Additionally, claimants should provide driving licence details [POL-001-chunk-3].\n* A police report is required for theft, third-party injury, or where required by applicable law or the insurer's investigation process [POL-001-chunk-3, SOP-002-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q02",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-002-chunk-0",
+          "SOP-002-chunk-1",
+          "SOP-002-chunk-2",
+          "POL-003-chunk-1",
+          "POL-001-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on Northstar Assurance's Standard Operating Procedures, the minimum evidence required regarding photographs for initial assessment of accidental motor damage includes:\n\n* Front, rear, left, and right vehicle photographs (where available) [SOP-002-chunk-0].\n* Close-up photographs of each damaged area, accompanied by a wider view that shows the vehicle context [SOP-002-chunk-0].\n* Additional photographs should be requested if the damage location or severity cannot be understood [SOP-002-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q03",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-003-chunk-0",
+          "SOP-003-chunk-1",
+          "SOP-002-chunk-2",
+          "SOP-002-chunk-1",
+          "SOP-001-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the supplied documents, before assigning a surveyor, you must perform the following pre-assignment checks:\n\n* Confirm that the claim ID and policy lookup result are available [SOP-003-chunk-0].\n* Check the incident date against the policy period (and refer exceptions for review) [SOP-003-chunk-0].\n* Review available photographs and the damage description [SOP-003-chunk-0].\n* Confirm claimant availability and the preferred inspection location [SOP-003-chunk-0].\n* Identify whether specialist inspection is required [SOP-003-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q04",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-002-chunk-1",
+          "POL-002-chunk-0",
+          "HIST-003-chunk-0",
+          "POL-001-chunk-1",
+          "POL-003-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "No, a third-party-only policy does not provide cover for damage to the policyholder's own vehicle [POL-002-chunk-0, HIST-003-chunk-0]. Third-party property damage cover does not extend to the policyholder's own vehicle [POL-002-chunk-1], and damage to the insured vehicle\u2014including collision damage to its bumper, doors, glass, or body panels\u2014is not covered under this policy wording [POL-002-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q05",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-001-chunk-1",
+          "HIST-001-chunk-0",
+          "POL-001-chunk-0",
+          "POL-003-chunk-0",
+          "POL-003-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Accidental front-bumper impact in a road collision may be considered under accidental own-damage cover when the event is sudden, unintended, and occurs during the period of insurance, subject to inspection, policy conditions, and exclusions [POL-001-chunk-1, POL-001-chunk-0]. Furthermore, collision damage to bumper assemblies may be considered where it is caused by a sudden external event, with the final admissible amount determined after inspection and the application of policy terms [POL-003-chunk-0, POL-003-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q06",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-001-chunk-2",
+          "POL-003-chunk-1",
+          "POL-005-chunk-0",
+          "POL-005-chunk-1",
+          "POL-003-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": false,
+        "answer": "Insufficient evidence in retrieved documents.",
+        "faithfulness": 0.0
+      },
+      {
+        "id": "Q07",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-006-chunk-0",
+          "POL-006-chunk-1",
+          "POL-003-chunk-1",
+          "POL-001-chunk-3",
+          "POL-002-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "According to Northstar Assurance policy documents, an incident that occurs after the expiry date falls outside the recorded policy period [POL-006-chunk-0].",
+        "faithfulness": null
+      },
+      {
+        "id": "Q08",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-004-chunk-1",
+          "POL-001-chunk-3",
+          "HIST-004-chunk-0",
+          "POL-004-chunk-0",
+          "SOP-002-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents, the required documents and evidence for a theft claim include:\n\n* **Policy Rules:**\n  * A police report or authority acknowledgement [POL-004-chunk-1, POL-001-chunk-3].\n  * Keys information where available [POL-004-chunk-1].\n  * Vehicle registration [POL-004-chunk-1, POL-001-chunk-3].\n  * Claim notification, policy details, incident description, and photographs where available [POL-001-chunk-3].\n  * A missing vehicle report requires an authority reference; without one, additional information is needed before the assessment can proceed [POL-004-chunk-0].\n\n* **Historical Claim Example:**\n  * *Note: Historical claim outcomes and summaries are not general policy rules.* In historical claim HIST-004, an authority acknowledgement and keys information were requested before the theft assessment could proceed [HIST-004-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q09",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-005-chunk-0",
+          "POL-005-chunk-1",
+          "POL-001-chunk-2",
+          "SOP-004-chunk-0",
+          "POL-003-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided policy documents, the values are:\n\n* **Standard Deductible:** INR 2,000 per claim (unless a policy-specific schedule states otherwise) [POL-005-chunk-0].\n* **Parts Depreciation:** 10 percent depreciation applies to eligible replaced plastic parts [POL-005-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q10",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-001-chunk-1",
+          "SOP-002-chunk-2",
+          "SOP-002-chunk-1",
+          "SOP-005-chunk-0",
+          "POL-006-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents, a missing required document should be handled as follows:\n\n* **Policy/Schedule:** If mandatory information such as a policy schedule is missing, or if mandatory evidence is missing, it serves as an indicator for review and escalation [SOP-005-chunk-0]. \n\n* **Claim Registration:** Set the claim status to `pending_documents` if mandatory information is missing [SOP-001-chunk-1].\n* **Evidence:** Record missing or unusable evidence when checking photographs and required documents [SOP-002-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q11",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-004-chunk-0",
+          "SOP-004-chunk-1",
+          "SOP-002-chunk-2",
+          "SOP-002-chunk-1",
+          "HIST-003-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents, the procedure and validation rules for validating a repair estimate are as follows:\n\n**Procedure:**\n1. Confirm that vehicle type, damage type, and severity are present [SOP-004-chunk-0].\n2. Generate line items using the approved repair rate card [SOP-004-chunk-0].\n3. Check that part quantities and labour hours are non-negative [SOP-004-chunk-0].\n4. Apply depreciation and deductible rules only when the applicable policy schedule is available [SOP-004-chunk-0].\n5. Record assumptions, exclusions, and whether the estimate is preliminary [SOP-004-chunk-0].\n\n**Validation Rules and Output Requirements:**\n* Ensure that the same tool inputs and rate-card version produce the same total [SOP-004-chunk-1].\n* Note that an estimate is not a final repair authorisation or settlement amount [SOP-004-chunk-1].\n* If a required part or rate is missing, refer the estimate for review rather than inventing a price [SOP-004-chunk-1].\n* Store itemised parts, labour, tax assumptions, total, currency, rate-card version, and calculation timestamp as the output [SOP-004-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q12",
+        "recall_at_5": 0.5,
+        "mrr": 0.25,
+        "ranked_chunk_ids": [
+          "HIST-003-chunk-0",
+          "HIST-006-chunk-0",
+          "HIST-005-chunk-0",
+          "HIST-001-chunk-0",
+          "HIST-002-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Historical claim outcomes are NOT general policy rules [HIST-003-chunk-0, HIST-006-chunk-0, HIST-005-chunk-0, HIST-001-chunk-0, HIST-002-chunk-0].",
+        "faithfulness": 0.0
+      },
+      {
+        "id": "Q13",
+        "recall_at_5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ranked_chunk_ids": [
+          "SOP-002-chunk-2",
+          "SOP-002-chunk-1",
+          "SOP-005-chunk-0",
+          "SOP-002-chunk-0",
+          "POL-006-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "If claim dates and photographs conflict, you should refer inconsistent dates or a damage description that conflicts with photographs to a reviewer [SOP-002-chunk-2, SOP-005-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q14",
+        "recall_at_5": 1.0,
+        "mrr": 0.5,
+        "ranked_chunk_ids": [
+          "HIST-007-chunk-0",
+          "POL-004-chunk-1",
+          "SOP-002-chunk-2",
+          "POL-004-chunk-0",
+          "SOP-002-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on Northstar Assurance's policy\n documents, the evidence expected for fire includes:\n* Photographs [POL-004-chunk-1]\n* A fire-service or authority report where available [POL-004-chunk-1]\n* Inspection findings [POL-004-chunk-1]",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q15",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-003-chunk-0",
+          "SOP-003-chunk-1",
+          "SOP-002-chunk-2",
+          "HIST-002-chunk-1",
+          "HIST-004-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": false,
+        "answer": "Insufficient evidence in retrieved documents.",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q16",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-006-chunk-0",
+          "POL-006-chunk-1",
+          "POL-003-chunk-1",
+          "POL-004-chunk-0",
+          "POL-001-chunk-2"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the supplied policy documents, a cancellation recorded before the incident date may affect policy status, and the cancellation effective date recorded in the policy record must be considered [POL-006-chunk-1]. Active status must not be inferred from a policy number alone [POL-006-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q17",
+        "recall_at_5": 1.0,
+        "mrr": 0.5,
+        "ranked_chunk_ids": [
+          "POL-001-chunk-2",
+          "POL-005-chunk-0",
+          "POL-003-chunk-0",
+          "POL-005-chunk-1",
+          "HIST-001-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents:\n\n* According to the Comprehensive Motor Policy, the deductible is applied to the assessed admissible amount [POL-001-chunk-2].\n* According to the Deductibles, Limits and Depreciation Schedule, the standard own-damage deductible reduces the payable admissible amount [POL-005-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q18",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "HIST-006-chunk-0",
+          "HIST-003-chunk-0",
+          "HIST-001-chunk-0",
+          "HIST-007-chunk-0",
+          "HIST-002-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "**Summary of Historical Claim HIST-006:**\n* **Case Profile:** Motor claim involving engine failure under a comprehensive policy type on 2026-05-11 [HIST-006-chunk-0].\n* **Assessment Outcome:** Excluded after assessment [HIST-006-chunk-0].\n* **Operational Summary:** No accidental event was documented, and the assessment applied the mechanical-breakdown exclusion found in the applicable policy wording [HIST-006-chunk-0].\n* **Repair Context:** The indicative repair amount recorded for the case was INR 40,000\u201380,000 [HIST-006-chunk-0].\n\n**Binding Rule Status:**\nHistorical claim outcomes are not general policy rules.",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q19",
+        "recall_at_5": null,
+        "mrr": null,
+        "ranked_chunk_ids": [
+          "POL-005-chunk-1",
+          "POL-001-chunk-2",
+          "POL-004-chunk-0",
+          "POL-003-chunk-1",
+          "POL-005-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Insufficient evidence in retrieved documents.",
+        "faithfulness": 0.0
+      },
+      {
+        "id": "Q20",
+        "recall_at_5": null,
+        "mrr": null,
+        "ranked_chunk_ids": [
+          "SOP-003-chunk-1",
+          "SOP-003-chunk-0",
+          "HIST-001-chunk-0",
+          "HIST-004-chunk-0",
+          "HIST-005-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Insufficient evidence in retrieved documents.",
+        "faithfulness": 1.0
+      }
+    ]
+  },
+  "bm25": {
+    "metrics": {
+      "recall_at_5": 0.8888888888888888,
+      "mrr": 0.8444444444444444,
+      "citation_validity": 1.0,
+      "abstention_correct": 1.0,
+      "faithfulness": 0.6666666666666666
+    },
+    "questions": [
+      {
+        "id": "Q01",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-001-chunk-0",
+          "POL-001-chunk-1",
+          "SOP-002-chunk-1",
+          "SOP-002-chunk-2",
+          "POL-006-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the supplied context, the required information and documents needed when registering a new motor claim include:\n\n* Claim notification [SOP-001-chunk-0]\n* Policy number [SOP-001-chunk-0]\n* Incident date and approximate time [SOP-001-chunk-0]\n* Vehicle registration [SOP-001-chunk-0]\n* Claimant contact details [SOP-001-chunk-0]\n* Incident location [SOP-001-chunk-0]\n* Damage description [SOP-001-chunk-0]\n* Available photographs [SOP-001-chunk-0]",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q02",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-002-chunk-0",
+          "POL-002-chunk-1",
+          "POL-001-chunk-3",
+          "POL-003-chunk-1",
+          "POL-001-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "To determine what photographs should be collected for accident damage, we look at the relevant policy and Standard Operating Procedure (SOP) documents:\n\n* **General Claims Evidence:** Under the Comprehensive Motor Policy, claimants should provide photographs where available [POL-001-chunk-3], and third-party claims should include photographs where applicable [POL-002-chunk-1]. Furthermore, photographs may support initial assessment under the Own-Damage Coverage Endorsement, though they do not replace inspection when the damage extent or cause is uncertain [POL-003-chunk-1].\n* **Minimum Evidence Requirements (SOP):** According\n to the Accident Evidence and Photograph Requirements, the minimum evidence required for initial assessment includes:\n  * Front, rear, left, and right vehicle photographs where available [SOP-002-chunk-0].\n  * Close-up photographs of each damaged area, together with a wider view showing the vehicle context [SOP-002-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q03",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-003-chunk-1",
+          "POL-006-chunk-1",
+          "SOP-001-chunk-1",
+          "SOP-003-chunk-0",
+          "SOP-005-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Before a surveyor is assigned, the following pre-assignment checks must be completed:\n\n* Confirm that the claim ID and policy lookup result are available [SOP-003-chunk-0].\n* Check the incident date against the policy period, and refer any exceptions for review [SOP-003-chunk-0].\n* Review available photographs and the damage description [SOP-003-chunk-0].\n* Confirm claimant availability and the preferred inspection location [SOP-003-chunk-0].\n* Identify whether specialist inspection is required [SOP-003-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q04",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-002-chunk-0",
+          "HIST-003-chunk-0",
+          "POL-002-chunk-1",
+          "POL-001-chunk-0",
+          "POL-001-chunk-3"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided policy documents, third-party-only cover does not provide own-damage cover for damage to the policyholder's own vehicle [POL-002-chunk-0]. Damage to the insured vehicle (including collision damage to its bumper, doors, glass, or body panels) is not covered under the third-party-only policy wording, and third-party property damage cover does not extend to the policyholder's own vehicle [POL-002-chunk-0, POL-002-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q05",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-001-chunk-1",
+          "POL-003-chunk-0",
+          "POL-001-chunk-0",
+          "POL-004-chunk-0",
+          "HIST-001-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents, accidental front-bumper impact in a road collision may be considered under accidental own-damage cover when the event is unintended, sudden, and occurs during the period of insurance, and is subject to inspection, policy conditions, and exclusions [POL-001-chunk-0, POL-001-chunk-1]. Furthermore, collision damage to bumper assemblies is considered eligible accidental damage when caused by a sudden external event, with the final admissible amount determined after inspection [POL-003-chunk-0].\n\n*(Note: Historical claim outcomes, such as HIST-001 where a surveyor inspection was requested for a front-bumper impact under a comprehensive policy, are historical examples and are not general policy rules [HIST-001-chunk-0]).*",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q06",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-003-chunk-1",
+          "POL-001-chunk-2",
+          "POL-006-chunk-0",
+          "POL-002-chunk-1",
+          "POL-002-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided policy documents, wear and tear is treated as follows:\n\n* **Comprehensive Motor Policy:** Normal wear and tear is excluded from coverage [POL-001-chunk-2].\n* **Own-Damage Coverage Endorsement:** Wear and tear, rust, and gradual deterioration are not considered accidental\n events under this endorsement and are therefore excluded [POL-003-chunk-1].",
+        "faithfulness": null
+      },
+      {
+        "id": "Q07",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-006-chunk-0",
+          "POL-006-chunk-1",
+          "SOP-001-chunk-1",
+          "HIST-002-chunk-0",
+          "POL-001-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the supplied policy documents, an incident that occurs after the expiry date falls outside the recorded policy period [POL-006-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q08",
+        "recall_at_5": 0.5,
+        "mrr": 0.5,
+        "ranked_chunk_ids": [
+          "POL-001-chunk-1",
+          "POL-004-chunk-1",
+          "POL-004-chunk-0",
+          "SOP-001-chunk-1",
+          "POL-001-chunk-3"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents, the evidence and documents needed for a theft claim include:\n\n* A police report or authority acknowledgement [POL-004-chunk-1, POL-001-chunk-3]\n* Keys information where available [POL-004-chunk-1]\n* Vehicle registration [POL-004-chunk-1] (or vehicle ownership information [POL-004-chunk-0], and policy details [POL-001-chunk-3])\n* Claim notification, driving licence details, incident description, and photographs where available [POL-001-chunk-3]\n\n*(Note: A missing vehicle report without an authority reference requires additional information before assessment can proceed [POL-004-chunk-0].)*",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q09",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-005-chunk-0",
+          "POL-001-chunk-2",
+          "SOP-004-chunk-0",
+          "POL-005-chunk-1",
+          "SOP-004-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents:\n\n* **Standard Deductible:** The standard own-damage deductible is INR 2,000 per claim (unless a policy-specific schedule states otherwise) [POL-005-chunk-0].\n* **Plastic-Parts Depreciation:** A 10 percent depreciation applies to eligible replaced plastic parts (unless a case-specific schedule overrides this rate) [POL-005-chunk-0, POL-005-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q10",
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ranked_chunk_ids": [
+          "POL-001-chunk-3",
+          "POL-004-chunk-0",
+          "SOP-004-chunk-1",
+          "POL-002-chunk-1",
+          "SOP-002-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents, missing documents should be handled according to the following procedures and policy conditions:\n\n* **General Claims Evidence & Theft:** If a missing vehicle report lacks an authority reference, additional information is required before assessment can proceed [POL-004-chunk-0]. A police report is specifically required for theft, third-party injury, or where required by applicable law or the insurer's investigation process [POL-001-chunk-3]. \n* **Evidence and Photographs:** When handling accident evidence and photographs, you must record any missing or unusable evidence [SOP-002-chunk-1]. If the damage location or severity cannot be understood due to missing visual details, additional photographs should be requested [SOP-002-chunk-1]. \n* **Repair Estimates:** If a required part or rate is missing from a repair estimate, you should refer the estimate for review rather than inventing a price [SOP-004-chunk-1].",
+        "faithfulness": 0.0
+      },
+      {
+        "id": "Q11",
+        "recall_at_5": 1.0,
+        "mrr": 0.5,
+        "ranked_chunk_ids": [
+          "SOP-003-chunk-0",
+          "SOP-004-chunk-0",
+          "SOP-004-chunk-1",
+          "HIST-003-chunk-1",
+          "POL-004-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided Standard Operating Procedure (SOP), the procedure and rules for validating a repair estimate are as follows:\n\n**Procedure:**\n1. Confirm that vehicle type, damage type, and severity are present [SOP-004-chunk-0].\n2. Generate line items using the approved repair rate card [SOP-004-chunk-0].\n3. Check that part quantities and labour hours are non-negative [SOP-004-chunk-0].\n4. Apply depreciation and deductible rules only when the applicable policy schedule is available [SOP-004-chunk-0].\n5. Record assumptions, exclusions, and whether the estimate is preliminary [SOP-004-chunk-0].\n\n**Validation Rules:**\n* The same tool inputs and rate-card version must produce the same total [SOP-004-chunk-1].\n* An estimate is not a final repair authorisation or settlement amount [SOP-004-chunk-1].\n* If a required part or rate is missing, refer the estimate for review rather than inventing a price [SOP-004-chunk-1].\n\n**Output:**\n* Store itemised parts, labour, tax assumptions, total, currency, rate-card version, and calculation timestamp [SOP-004-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q12",
+        "recall_at_5": 0.5,
+        "mrr": 0.2,
+        "ranked_chunk_ids": [
+          "POL-004-chunk-0",
+          "SOP-001-chunk-0",
+          "POL-003-chunk-0",
+          "POL-006-chunk-1",
+          "HIST-001-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Historical claim outcomes are NOT general policy rules [HIST-001-chunk-0].",
+        "faithfulness": null
+      },
+      {
+        "id": "Q13",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-005-chunk-0",
+          "POL-001-chunk-3",
+          "POL-002-chunk-1",
+          "SOP-002-chunk-2",
+          "POL-006-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents:\n\n* **SOPs:** When claim facts conflict, including when an incident date is inconsistent across records or when a damage description conflicts with photographs, the case requires safe routing and escalation. Specifically, you should refer inconsistent dates, possible pre-existing damage, or contradictory descriptions to a reviewer [SOP-005-chunk-0, SOP-002-chunk-2].",
+        "faithfulness": 0.0
+      },
+      {
+        "id": "Q14",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-004-chunk-1",
+          "SOP-003-chunk-1",
+          "HIST-007-chunk-0",
+          "POL-004-chunk-0",
+          "SOP-002-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents, the evidence expected for fire damage depends on the document type:\n\n* **Policy Requirements:** For fire claims, the policy requires photographs, a fire-service or authority report where available, and inspection findings [POL-004-chunk-1].\n* **Historical Claim Example:** In historical claim summary HIST-007 (which is a historical claim outcome and not a general policy rule), supporting authority documentation and inspection findings were requested when the cause of the fire required investigation [HIST-007-chunk-0].",
+        "faithfulness": 0.0
+      },
+      {
+        "id": "Q15",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-003-chunk-1",
+          "SOP-003-chunk-0",
+          "POL-001-chunk-3",
+          "HIST-001-chunk-0",
+          "SOP-005-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided Standard Operating Procedure (SOP), the process for surveyor assignment consists of pre-assignment checks followed by specific procedural steps:\n\n**Pre-Assignment Checks:**\n* Confirm that the claim ID and policy lookup result are available [SOP-003-chunk-0].\n* Check the incident date against the policy period and refer exceptions for review [SOP-003-chunk-0].\n* Review available photographs and the damage description [SOP-003-chunk-0].\n* Confirm claimant availability and the preferred inspection location [SOP-003-chunk-0].\n* Identify whether specialist inspection is required [SOP-003-chunk-0].\n\n**Procedure:**\n1. Assign a surveyor based on the service region and current workload [SOP-003-chunk-1].\n2. Record the surveyor ID, assignment timestamp\n, and expected inspection date [SOP-003-chunk-1].\n3. Make the evidence pack available through the authorised claims workflow [SOP-003-chunk-1].\n4. Update the claim status to `surveyor_assigned` [SOP-003-chunk-1].\n\n*Note: Surveyor assignment does not mean that a claim is approved or payable. If evidence is missing, record the missing items and request follow-up [SOP-003-chunk-1].*",
+        "faithfulness": 0.0
+      },
+      {
+        "id": "Q16",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-006-chunk-0",
+          "POL-006-chunk-1",
+          "SOP-003-chunk-1",
+          "POL-002-chunk-1",
+          "HIST-002-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the policy document:\n\nA cancellation recorded before the incident date may affect policy status, and the cancellation effective date recorded in the policy record must be considered [POL-006-chunk-1]. Furthermore, active status must not be inferred from a policy number alone [POL-006-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q17",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-005-chunk-0",
+          "POL-001-chunk-2",
+          "POL-005-chunk-1",
+          "POL-003-chunk-0",
+          "HIST-001-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents:\n\n* According to the policy documents, the deductible reduces the payable admissible amount [POL-005-chunk-0], and it is applied to the assessed admissible amount [POL-001-chunk-2]. The standard own-damage deductible is INR 2,000 per claim unless a policy-specific schedule states otherwise, and it does not make an otherwise excluded loss eligible for cover [POL-005-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q18",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "HIST-006-chunk-0",
+          "POL-005-chunk-0",
+          "SOP-003-chunk-0",
+          "SOP-005-chunk-1",
+          "SOP-001-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "**Summary of Historical Claim HIST-\n006:**\n* **Case Profile:** Motor claim, comprehensive policy type, case date 2026-05-11, and damage type was engine_failure [HIST-006-chunk-0].\n* **Assessment Outcome:** Excluded after assessment [HIST-006-chunk-0].\n* **Operational Summary:** No accidental event was documented, and the mechanical-breakdown exclusion in the applicable policy wording was considered during the assessment [HIST-006-chunk-0].\n* **Repair Context:** The indicative repair amount recorded was INR 40,000\u201380,000, reflecting the estimate for that historical case [HIST-006-chunk-0].\n\n**Binding Rule Status:**\nHistorical claim outcomes are not general policy rules [Developer Rule 3].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q19",
+        "recall_at_5": null,
+        "mrr": null,
+        "ranked_chunk_ids": [
+          "POL-005-chunk-1",
+          "POL-002-chunk-0",
+          "POL-001-chunk-3",
+          "POL-002-chunk-1",
+          "HIST-003-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Insufficient evidence in retrieved documents.",
+        "faithfulness": 0.0
+      },
+      {
+        "id": "Q20",
+        "recall_at_5": null,
+        "mrr": null,
+        "ranked_chunk_ids": [
+          "SOP-003-chunk-1",
+          "SOP-003-chunk-0",
+          "SOP-001-chunk-1",
+          "HIST-001-chunk-0",
+          "POL-002-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Insufficient evidence in retrieved documents.",
+        "faithfulness": 0.0
+      }
+    ]
+  },
+  "hybrid": {
+    "metrics": {
+      "recall_at_5": 0.9166666666666666,
+      "mrr": 0.9166666666666666,
+      "citation_validity": 1.0,
+      "abstention_correct": 0.95,
+      "faithfulness": 0.8333333333333334
+    },
+    "questions": [
+      {
+        "id": "Q01",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-001-chunk-0",
+          "SOP-002-chunk-1",
+          "SOP-001-chunk-1",
+          "POL-001-chunk-1",
+          "SOP-002-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the supplied context, the required information for registering a new motor claim includes:\n\n* Claim notification [SOP-001-chunk-0]\n* Policy number [SOP-001-chunk-0]\n* Incident date and approximate time [SOP-001-chunk-0]\n* Vehicle registration [SOP-001-chunk-0]\n* Claimant contact details [SOP-001-chunk-0]\n* Incident location [SOP-001-chunk-0]\n* Damage description [SOP-001-chunk-0]\n* Available photographs [SOP-001-chunk-0]\n\nAdditionally, for the initial assessment of accidental motor damage, the required evidence includes:\n* Front, rear, left, and right vehicle photographs where available [SOP-002-chunk-0]\n* Close-up photographs of each damaged area, together with a wider view showing the vehicle context [SOP-002-chunk-0]\n* Incident description, date, and approximate time [SOP-002-chunk-0]\n* Vehicle registration and policy schedule [SOP-002-chunk-0]\n* A police report or authority reference when required by law, injury, or third-party circumstances [SOP-002-chunk-1]",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q02",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-002-chunk-0",
+          "POL-003-chunk-1",
+          "SOP-002-chunk-1",
+          "HIST-001-chunk-0",
+          "POL-002-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on Northstar Assurance's Standard Operating Procedures, the minimum evidence required for the initial assessment of accidental motor damage includes:\n\n* Front, rear, left, and right vehicle photographs where available [SOP-002-chunk-0].\n* Close-up photographs of each damaged area, together with a wider view showing the vehicle context [SOP-002-chunk-0].\n\nAdditionally, the procedure allows for requesting additional photographs when the damage location or severity cannot be understood [SOP-002-chunk-1].",
+        "faithfulness": 0.0
+      },
+      {
+        "id": "Q03",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-003-chunk-1",
+          "SOP-003-chunk-0",
+          "POL-006-chunk-1",
+          "SOP-001-chunk-1",
+          "SOP-002-chunk-2"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "According to the Surveyor Assignment and Inspection SOP, the following pre-assignment checks must be completed before a surveyor is assigned:\n\n* Confirm that the claim ID and policy lookup result are available [SOP-003-chunk-0].\n* Check the incident date against the policy period; refer exceptions for review [SOP-003-chunk-0].\n* Review available photographs and the damage description [SOP-003-chunk-0].\n* Confirm claimant availability and the preferred inspection location [SOP-003-chunk-0].\n* Identify whether specialist inspection is required [SOP-003-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q04",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-002-chunk-0",
+          "POL-002-chunk-1",
+          "HIST-003-chunk-0",
+          "POL-001-chunk-0",
+          "POL-001-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "No, third-party-only cover does not provide own-damage cover for damage to the policyholder's own vehicle [POL-002-chunk-0]. Damage to the insured vehicle (including collision damage to its bumper, doors, glass, or body panels) is not covered under the third-party-only policy wording, and third-party property damage cover does not extend to the policyholder's own vehicle [POL-002\n-chunk-0, POL-002-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q05",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-001-chunk-1",
+          "POL-003-chunk-0",
+          "POL-001-chunk-0",
+          "HIST-001-chunk-0",
+          "POL-003-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Under comprehensive cover, a front-bumper impact in a road collision may fall\n within accidental own-damage cover when the event is sudden, unintended, and occurs during the period of insurance, subject to inspection, policy conditions, and exclusions [POL-001-chunk-1, POL-001-chunk-0]. Additionally, collision damage to bumper assemblies caused by a sudden external event may be considered when the Own-Damage Coverage Endorsement is attached to an active policy schedule, with the final admissible amount determined after inspection and the application of policy terms [POL-003-chunk-0, POL-003-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q06",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-001-chunk-2",
+          "POL-003-chunk-1",
+          "POL-005-chunk-0",
+          "POL-005-chunk-1",
+          "POL-006-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided policy documents, wear and tear is treated as follows:\n\n* **General Policy:** Normal wear and tear and\n gradual deterioration are excluded from coverage [POL-001-chunk-2].\n* **Own-Damage Coverage Endorsement:** Wear and tear, rust, gradual deterioration, and pre-existing damage are not considered accidental events under this endorsement and are not covered [POL-003-chunk-1].",
+        "faithfulness": 0.0
+      },
+      {
+        "id": "Q07",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-006-chunk-0",
+          "POL-006-chunk-1",
+          "POL-004-chunk-0",
+          "POL-003-chunk-1",
+          "SOP-001-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "An incident that occurs after the expiry date falls outside the recorded policy period [POL-006-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q08",
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-004-chunk-1",
+          "POL-001-chunk-3",
+          "POL-004-chunk-0",
+          "POL-001-chunk-1",
+          "HIST-004-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents, the required evidence and documents for a theft claim include:\n\n* A police report or authority acknowledgement [POL-004-chunk-1, POL-001-chunk-3].\n* Keys information, where available [POL-004-chunk-1].\n* Vehicle registration [POL-004-chunk-1] and vehicle ownership information [POL-004-chunk-0].\n* General claim evidence which includes claim notification, policy details, driving licence details, incident description, and photographs where available [POL-001-chunk-3]. \n\nAdditionally, a missing vehicle report without an authority reference requires additional information before assessment can proceed [POL-004-chunk-0]. \n\n*(Note: Historical claim examples, such as HIST-004 where an authority acknowledgement and keys information were requested, are not general policy rules [HIST-004-chunk-0].)*",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q09",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-005-chunk-0",
+          "POL-001-chunk-2",
+          "POL-005-chunk-1",
+          "SOP-004-chunk-0",
+          "POL-003-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided policy documents, the values are:\n\n* **Standard Deductible:** INR 2,000 per claim (unless a policy-specific schedule states otherwise) [POL-005-chunk-0].\n* **Plastic Parts Depreciation:** 10 percent depreciation applies to eligible replaced plastic parts (unless overridden by a case-specific schedule) [POL-005-chunk-0, POL-005-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q10",
+        "recall_at_5": 0.5,
+        "mrr": 0.5,
+        "ranked_chunk_ids": [
+          "POL-001-chunk-3",
+          "SOP-001-chunk-1",
+          "SOP-002-chunk-1",
+          "POL-004-chunk-0",
+          "SOP-002-chunk-2"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents, missing required documents and information should be handled according to the following procedures:\n\n* **Claim Registration:** Set the claim status to `pending_documents` if mandatory information is missing [SOP-001-chunk-1].\n* **Evidence and Photographs:** Record any missing or unusable evidence [SOP-002-chunk-1]. If photographs are insufficient or inspection is required, arrange a physical inspection [SOP-002-chunk-2], or request additional photographs when the damage location or severity cannot be understood [SOP-002-chunk-1].\n* **Theft Claims:** A missing vehicle report without an authority reference requires additional information before assessment can proceed [POL-004-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q11",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-004-chunk-0",
+          "SOP-004-chunk-1",
+          "HIST-003-chunk-1",
+          "SOP-003-chunk-0",
+          "SOP-002-chunk-2"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the supplied documents, here are the steps for validating a repair estimate from the SOP:\n\n**Procedure:**\n1. Confirm that vehicle type, damage type and severity are present [SOP-004-chunk-0].\n2. Generate line items using the approved repair rate card [SOP-004-chunk-0].\n3. Check that part quantities and labour hours are non-negative [SOP-004-chunk-0].\n4. Apply depreciation and deductible rules only when the applicable policy schedule is available [SOP-004-chunk-0].\n5. Record assumptions, exclusions and whether the estimate is preliminary [SOP-004-chunk-0].\n\n**Validation Rules and Output Requirements:**\n* Ensure the same tool inputs and rate-card version produce the same total [SOP-004-chunk-1].\n* If a required part or rate is missing,\n refer the estimate for review rather than inventing a price [SOP-004-chunk-1].\n* Store itemised parts, labour, tax assumptions, total, currency, rate-card version and calculation timestamp as the output [SOP-004-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q12",
+        "recall_at_5": 0.5,
+        "mrr": 0.5,
+        "ranked_chunk_ids": [
+          "HIST-006-chunk-0",
+          "HIST-001-chunk-0",
+          "HIST-005-chunk-0",
+          "POL-006-chunk-1",
+          "HIST-007-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": false,
+        "answer": "Insufficient evidence in retrieved documents.",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q13",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-005-chunk-0",
+          "SOP-002-chunk-2",
+          "SOP-001-chunk-1",
+          "POL-001-chunk-3",
+          "SOP-002-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents:\n\n* **SOP (Standard Operating Procedure):** If claim facts conflict, such as when there are inconsistent dates across records or a damage description that conflicts with photographs, it is an indicator for review [SOP-005-chunk-0]. You should refer inconsistent dates and contradictory descriptions to a reviewer [SOP-002-chunk-2].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q14",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-004-chunk-1",
+          "HIST-007-chunk-0",
+          "POL-004-chunk-0",
+          "SOP-002-chunk-0",
+          "POL-001-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on\n the provided policy documents, the evidence expected for fire damage includes:\n\n* Photographs [POL-004-chunk-1]\n* A fire-service or authority report where available [POL-004-chunk-1]\n* Inspection findings [POL-004-chunk-1]\n\n*(Note: Historical claim outcomes, such as those in HIST-007, are not general policy rules.)*",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q15",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "SOP-003-chunk-0",
+          "SOP-003-chunk-1",
+          "POL-001-chunk-3",
+          "SOP-002-chunk-2",
+          "HIST-001-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents, the process for surveyor assignment involves the following operational steps and pre-assignment checks:\n\n**Pre-Assignment Checks:**\n* Confirm that the claim ID and policy lookup result are available [SOP-003-chunk-0].\n* Check the incident date against the policy period and refer any exceptions for review [SOP-003-chunk\n-0].\n* Review available photographs and the damage description [SOP-003-chunk-0].\n* Confirm claimant availability and the preferred inspection location [SOP-003-chunk-0].\n* Identify whether a specialist inspection is required [SOP-003-chunk-0].\n\n**Procedure:**\n1. Assign a surveyor based on the service region and current workload [SOP-003-chunk-1].\n2. Record the surveyor ID, assignment timestamp, and expected inspection date [SOP-003-chunk-1].\n3. Make the evidence pack available through the authorised claims workflow [SOP-003-chunk-1].\n4. Update the claim status to `surveyor_assigned` [SOP-003-chunk-1].\n\n**Control Points:**\n* Surveyor assignment does not mean that a claim is approved or payable [SOP-003-chunk-1]. \n* If evidence is missing, record the missing items and request follow-up [SOP-003-chunk-1].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q16",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "POL-006-chunk-0",
+          "POL-006-chunk-1",
+          "POL-002-chunk-1",
+          "POL-003-chunk-1",
+          "SOP-003-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on Northstar Assurance policy documents, a cancellation recorded before the incident date may affect policy status, and the cancellation effective date recorded in the policy record must be considered [POL-006-chunk-1].",
+        "faithfulness": 0.0
+      },
+      {
+        "id": "Q17",
+        "recall_at_5": 1.0,
+        "mrr": 0.5,
+        "ranked_chunk_ids": [
+          "POL-001-chunk-2",
+          "POL-005-chunk-0",
+          "POL-003-chunk-0",
+          "POL-005-chunk-1",
+          "HIST-001-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Based on the provided documents:\n\n* According to the Comprehensive Motor Policy, the deductible is applied to the assessed admissible amount [POL-001-chunk-2].\n* According to the Deductibles, Limits and Depreciation Schedule, the standard own-damage deductible reduces the payable admissible amount [POL-005-chunk-0].",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q18",
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ranked_chunk_ids": [
+          "HIST-006-chunk-0",
+          "HIST-001-chunk-0",
+          "HIST-007-chunk-0",
+          "HIST-003-chunk-0",
+          "POL-005-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "**Summary of Historical Claim HIST-006**\n* **Claim Type:** Motor [HIST-006-chunk-0]\n* **Damage Type:** Engine failure [HIST-006-chunk-0]\n* **Policy Type:** Comprehensive [HIST-006-chunk-0]\n* **Case Date:** 2026-05-11 [HIST-006-chunk-0]\n* **Assessment Outcome:** Excluded after assessment [HIST-006-chunk-0]\n* **Operational Summary:** No accidental event was documented, and the assessment considered the mechanical-breakdown exclusion in the applicable policy wording [HIST-006-chunk-0].\n* **Repair Context:** The indicative repair amount recorded in the case was INR 40,000\u201380,000, reflecting the estimate recorded for that historical case [HIST-006-chunk-0].\n\n**Binding Rule Status**\nHistorical claim outcomes are not general policy rules.",
+        "faithfulness": 1.0
+      },
+      {
+        "id": "Q19",
+        "recall_at_5": null,
+        "mrr": null,
+        "ranked_chunk_ids": [
+          "POL-005-chunk-1",
+          "POL-001-chunk-3",
+          "POL-001-chunk-2",
+          "POL-002-chunk-0",
+          "POL-004-chunk-0"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Insufficient evidence in retrieved documents.",
+        "faithfulness": null
+      },
+      {
+        "id": "Q20",
+        "recall_at_5": null,
+        "mrr": null,
+        "ranked_chunk_ids": [
+          "SOP-003-chunk-1",
+          "SOP-003-chunk-0",
+          "HIST-001-chunk-0",
+          "SOP-005-chunk-1",
+          "SOP-001-chunk-1"
+        ],
+        "citation_validity": true,
+        "abstention_correct": true,
+        "answer": "Insufficient evidence in retrieved documents.",
+        "faithfulness": null
+      }
+    ]
+  }
+}

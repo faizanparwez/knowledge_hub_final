@@ -1,0 +1,162 @@
+"""KnowledgeHub interface: python -m streamlit run streamlit_app.py"""
+import os
+import requests
+import streamlit as st
+
+st.set_page_config(page_title='Northstar KnowledgeHub', layout='wide', page_icon='🚗')
+st.title('Northstar Assurance | KnowledgeHub')
+st.caption('Training environment · Preliminary recommendations require human review; never settlement approval.')
+base = st.sidebar.text_input('API URL', os.getenv('KNOWLEDGEHUB_API_URL', 'http://127.0.0.1:8000')).rstrip('/')
+role = st.sidebar.radio('Role', ['Claims Officer', 'Claims Reviewer'])
+key = st.sidebar.text_input('API key', type='password')
+identity = (role, key)
+if st.session_state.get('_identity') != identity:
+    for name in ('session_id', 'chat', 'pending', 'assessment', 'audit_events', 'claims'):
+        st.session_state.pop(name, None)
+    st.session_state['_identity'] = identity
+
+def api(method, path, body=None, params=None):
+    if not key:
+        st.warning('Enter the matching API key in the sidebar.')
+        return None
+    try:
+        response = requests.request(method, base + path, json=body, params=params,
+                                    headers={'X-API-Key': key}, timeout=120)
+        data = response.json()
+        if not response.ok:
+            st.error(f'{response.status_code}: {data.get("detail", data)}')
+            return None
+        return data
+    except (requests.RequestException, ValueError) as exc:
+        st.error(f'API unavailable or invalid response: {exc}')
+        return None
+
+def assessment_view(data):
+    report = data.get('preliminary_report', data)
+    st.subheader('Preliminary assessment')
+    a,b,c = st.columns(3)
+    a.metric('Claim', str(report.get('claim_id', data.get('claim_id', 'Unknown'))))
+    b.metric('Coverage', str(report.get('coverage_result', 'Unknown')))
+    c.metric('Recommendation', str(report.get('recommendation', report.get('status', 'Unknown'))))
+    st.info(str(report.get('summary', 'Human review required before progression.')))
+    if report.get('missing_information'):
+        st.warning('Missing information: ' + ', '.join(map(str, report['missing_information'])))
+    specialist = report.get('specialist_findings') or data.get('specialist_findings') or {}
+    col1,col2 = st.columns(2)
+    with col1:
+        st.markdown('#### Policy specialist')
+        policy = specialist.get('policy') or {}
+        st.write('Applicable clauses:', ', '.join(policy.get('applicable_clauses', [])) or 'Not established')
+        st.write('Exclusions:', ', '.join(policy.get('exclusions', [])) or 'None reported')
+        st.write('Conflicts:', ', '.join(policy.get('conflicts', [])) or 'None reported')
+        st.caption('Citations: ' + ', '.join(map(str, report.get('citations', []))))
+    with col2:
+        st.markdown('#### Evidence specialist')
+        evidence = specialist.get('evidence') or {}
+        st.write('Required:', ', '.join(evidence.get('required_items', [])) or 'Not established')
+        st.write('Missing:', ', '.join(evidence.get('missing_items', [])) or 'None reported')
+        st.write('Next step:', evidence.get('next_step', 'Human review'))
+    with st.expander('Indicative repair estimate'):
+        st.json(report.get('estimate', {}))
+    with st.expander('Technical details / trace'):
+        st.json(data)
+
+knowledge, claims, assessment, reviews, audit = st.tabs(['Knowledge Assistant','Claims Dashboard','Assessment','Human Review','Audit Timeline'])
+with knowledge:
+    st.subheader('Knowledge assistant')
+    if st.button('New session'):
+        result = api('POST', '/knowledge/session')
+        if result:
+            st.session_state['session_id'] = result['session_id']
+            st.session_state['chat'] = []
+    for entry in st.session_state.get('chat', []):
+        with st.chat_message(entry['role']):
+            st.write(entry['text'])
+    question = st.chat_input('Ask about a policy or SOP', disabled=not st.session_state.get('session_id'))
+    if question:
+        answer = api('POST', '/knowledge/query', {'question': question}, {'session_id': st.session_state['session_id']})
+        if answer is not None:
+            st.session_state.setdefault('chat', []).extend([{'role':'user','text':question}, {'role':'assistant','text':str(answer.get('answer', answer))}])
+            st.rerun()
+    if not st.session_state.get('session_id'):
+        st.info('Start a session first.')
+with claims:
+    st.subheader('Registered claims')
+    if st.button('Refresh claims'):
+        result = api('GET', '/claims')
+        if result is not None:
+            st.session_state['claims'] = result['claims']
+    registered = st.session_state.get('claims', [])
+    if registered:
+        st.dataframe(registered, use_container_width=True, hide_index=True)
+        st.caption('These are the existing sample claims. Copy a claim ID to assess it.')
+with assessment:
+    claim_id = st.text_input('Claim ID', value=st.session_state.get('selected_claim','CLM-1001'), key='assess_id').strip()
+    if st.button('Run preliminary assessment', disabled=not claim_id):
+        result = api('POST', f'/claims/{claim_id}/preliminary-assessment')
+        if result is not None:
+            st.session_state['assessment'] = result
+    if st.session_state.get('assessment'):
+        assessment_view(st.session_state['assessment'])
+    if role == 'Claims Officer' and st.button('Submit for human review', disabled=not claim_id):
+        result = api('POST', f'/claims/{claim_id}/submit-for-review')
+        if result:
+            st.success(f"Review created: {result['review_id']}")
+            st.session_state['last_review'] = result['review_id']
+with reviews:
+    st.subheader('Human review')
+    if role != 'Claims Reviewer':
+        st.info('Switch to reviewer role and enter the reviewer API key.')
+    else:
+        if st.button('Refresh pending reviews'):
+            result = api('GET', '/reviews', params={'status':'pending_review'})
+            if result is not None:
+                st.session_state['pending'] = result.get('reviews', [])
+        pending = st.session_state.get('pending', [])
+        default = ''
+        if pending:
+            choices = {f"{r['claim_id']} | {r['review_id']}":r for r in pending}
+            selected = choices[st.selectbox('Pending queue', list(choices))]
+            default = selected['review_id']
+            st.markdown('**AI recommendation:** ' + str(selected.get('original_recommendation')))
+            st.write('Evidence references:', selected.get('evidence', []))
+        review_id = st.text_input('Review ID', value=default, key='review_id').strip()
+        decision = st.selectbox('Decision', ['approve','override','request_more_information'])
+        reason = st.text_area('Override reason') if decision == 'override' else ''
+        recommendation = st.text_input('Replacement recommendation') if decision == 'override' else ''
+        missing = st.text_area('Missing items (one per line)') if decision == 'request_more_information' else ''
+        if st.button('Record decision', disabled=not review_id):
+            body = {'decision':decision}
+            if decision == 'override':
+                body.update(reason=reason, new_recommendation=recommendation)
+            if decision == 'request_more_information':
+                body['missing_items'] = [x.strip() for x in missing.splitlines() if x.strip()]
+            result = api('POST', f'/reviews/{review_id}/decision', body)
+            if result:
+                st.success('Review decision recorded')
+                st.write('Original:', result['original_recommendation'])
+                st.write('Decision:', result['decision'])
+                st.write('Case status:', result['status'])
+                st.session_state.pop('pending', None)
+with audit:
+    st.subheader('Case audit timeline')
+    case = st.text_input('Case ID', value=st.session_state.get('selected_claim','CLM-1001')).strip()
+    if st.button('Load audit history', disabled=not case):
+        result = api('GET', f'/cases/{case}/audit')
+        if result is not None:
+            st.session_state['audit_events'] = result.get('events', [])
+    events = st.session_state.get('audit_events', [])
+    if events:
+        groups = {}
+        for event in events:
+            groups.setdefault(event['review_id'], []).append(event)
+        st.caption(f'{len(groups)} review(s) · {len(events)} audit event(s). Each review usually has a submission and a decision.')
+        for review_id, history in groups.items():
+            with st.expander(f"Review {review_id} · {history[-1]['new_status']}", expanded=True):
+                for event in history:
+                    st.markdown(f"**{event['decision']}**: {event.get('old_status') or 'New'} → {event['new_status']}")
+                    st.caption(f"{event['timestamp']} · {event['actor_id']}")
+                    if event.get('reason'):
+                        st.write('Reason:', event['reason'])
+    else:
+        st.info('Load a case to view its review history.')
